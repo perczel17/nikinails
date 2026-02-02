@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Niki Nails</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff;
+      color: #333;
+    }
+
+    header {
+      text-align: center;
+      padding: 50px 20px;
+      background: linear-gradient(180deg, #f7dbe5, #ffffff);
+    }
+
+    header img {
+      max-width: 180px;
+      margin-bottom: 10px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #5a3a46;
+      font-weight: 600;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      display: block;
+      width: 0;
+      height: 2px;
+      background: #e8b7c8;
+      transition: width 0.3s;
+      margin: auto;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    section {
+      padding: 70px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #5a3a46;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      background: #e8b7c8;
+      color: #4a2c36;
+      text-decoration: none;
+      border-radius: 999px;
+      margin: 6px;
+      font-weight: 600;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .btn:hover {
+      background: #f1cddd;
+      transform: translateY(-2px);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.03);
+    }
+
+    form {
+      display: grid;
+      gap: 15px;
+      max-width: 500px;
+      margin: 20px auto;
+    }
+
+    input, textarea, select {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #e5c3d0;
+      font-family: inherit;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #e8b7c8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      background: #f7dbe5;
+      color: #5a3a46;
+    }
+
+    .lang {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="lang">
+  <select onchange="setLang(this.value)">
+    <option value="hu">HU</option>
+    <option value="en">EN</option>
+    <option value="de">DE</option>
+  </select>
+</div>
+
+<header>
+  <img src="logo.png" alt="Niki Nails logo" />
+  <h1 style="color:#5a3a46;margin-top:10px;">Niki Nails</h1>
+  <p style="color:#7a5a66;max-width:500px;margin:10px auto;"
+     data-hu="Letisztult, igényes műköröm – ahol a részletek számítanak."
+     data-en="Clean, elegant nails – where details matter."
+     data-de="Klare, elegante Nägel – wo Details zählen.">
+     Letisztult, igényes műköröm – ahol a részletek számítanak.
+  </p>
+  <nav>
+    <a href="#about" data-hu="Rólam" data-en="About" data-de="Über mich">Rólam</a>
+    <a href="#services" data-hu="Árlista" data-en="Prices" data-de="Preise">Árlista</a>
+    <a href="#gallery" data-hu="Galéria" data-en="Gallery" data-de="Galerie">Galéria</a>
+    <a href="#contact" data-hu="Időpont" data-en="Appointment" data-de="Termin">Időpont</a>
+  </nav>
+  <div style="margin-top:25px;">
+    <a class="btn" href="#contact" data-hu="Időpont foglalás" data-en="Book appointment" data-de="Termin buchen">Időpont foglalás</a>
+  </div>
+</header>
+
+<section id="about">
+  <h2 data-hu="Rólam" data-en="About me" data-de="Über mich">Rólam</h2>
+  <p data-hu="Szenvedélyem az igényes, letisztult műköröm készítés. Fontos számomra a precíz munka, a minőségi alapanyagok és az, hogy vendégeim elégedetten távozzanak."
+     data-en="My passion is creating clean, elegant nails. Precision, quality materials and happy clients are my top priorities."
+     data-de="Meine Leidenschaft ist die Herstellung klarer, eleganter Nägel. Präzise Arbeit, hochwertige Materialien und zufriedene Kundinnen stehen für mich an erster Stelle.">
+     Szenvedélyem az igényes, letisztult műköröm készítés. Fontos számomra a precíz munka, a minőségi alapanyagok és az, hogy vendégeim elégedetten távozzanak.
+  </p>
+</section>
+
+<section id="services">
+  <h2 data-hu="Árlista" data-en="Price list" data-de="Preisliste">Árlista</h2>
+
+  <div style="max-width:600px;margin:0 auto;">
+    <ul style="list-style:none;padding:0;font-size:16px;">
+      <li><strong data-hu="Új szett (zselé / porcelán)" data-en="New set (gel / acrylic)" data-de="Neumodellage (Gel / Acryl)">Új szett (zselé / porcelán)</strong> – 7 500 Ft</li>
+      <li><strong data-hu="Töltés" data-en="Refill" data-de="Auffüllen">Töltés</strong> – 6 000 Ft</li>
+      <li><strong data-hu="Megerősített géllakk" data-en="Reinforced gel polish" data-de="Verstärkter Gellack">Megerősített géllakk</strong> – 5 500 Ft</li>
+      <li><strong data-hu="Sima géllakk" data-en="Gel polish" data-de="Gellack">Sima géllakk</strong> – 4 500 Ft</li>
+      <li><strong data-hu="Francia / babyboomer" data-en="French / babyboomer" data-de="French / Babyboomer">Francia / babyboomer</strong> – +1 000 Ft</li>
+      <li><strong data-hu="Díszítés (kövönként)" data-en="Decoration (per stone)" data-de="Dekoration (pro Stein)">Díszítés (kövönként)</strong> – 200 Ft</li>
+      <li><strong data-hu="Javítás (körmönként)" data-en="Repair (per nail)" data-de="Reparatur (pro Nagel)">Javítás (körmönként)</strong> – 500 Ft</li>
+      <li><strong data-hu="Eltávolítás" data-en="Removal" data-de="Entfernung">Eltávolítás</strong> – 2 000 Ft</li>
+    </ul>
+
+    <p style="text-align:center;margin-top:20px;font-size:14px;" data-hu="Az árak tájékoztató jellegűek, az egyedi igények befolyásolhatják a végösszeget."
+       data-en="Prices are indicative and may vary based on individual requests."
+       data-de="Die Preise sind Richtwerte und können je nach Wunsch variieren.">
+       Az árak tájékoztató jellegűek, az egyedi igények befolyásolhatják a végösszeget.
+    </p>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2 data-hu="Munkáim" data-en="My work" data-de="Meine Arbeiten">Munkáim</h2>
+  <div class="gallery">
+    <img src="galeria1.jpg" alt="Niki Nails munka 1" />
+    <img src="galeria2.jpg" alt="Niki Nails munka 2" />
+    <img src="galeria3.jpg" alt="Niki Nails munka 3" />
+    <img src="galeria4.jpg" alt="Niki Nails munka 4" />
+    <img src="galeria5.jpg" alt="Niki Nails munka 5" />
+  </div>
+</section>
+
+<section id="contact">
+  <h2 data-hu="Időpont & Árajánlat" data-en="Appointment & Quote" data-de="Termin & Angebot">Időpont & Árajánlat</h2>
+  <form action="mailto:pasztor.niki33@gmail.com" method="post" enctype="text/plain">
+    <input type="text" name="Név" placeholder="Név / Name" required />
+    <input type="email" name="Email" placeholder="Email" required />
+    <textarea name="Üzenet" placeholder="Üzenet / Message" required></textarea>
+    <button class="btn" type="submit" data-hu="Küldés" data-en="Send" data-de="Senden">Küldés</button>
+  </form>
+  <div style="text-align:center">
+    <a class="btn" href="https://www.instagram.com/nailsbyniki.x" target="_blank">Instagram</a>
+    <a class="btn" href="tel:+36205705119">+36 20 570 5119</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 Niki Nails
+</footer>
+
+<script>
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+      el.textContent = el.getAttribute('data-' + lang);
+    });
+  }
+</script>
+
+</body>
+</html>
